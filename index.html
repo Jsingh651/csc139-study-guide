@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC 139 — OS Principles: Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a28;
+  --surface3: #22223a;
+  --border: #2a2a45;
+  --accent: #7c6af7;
+  --accent2: #f7c46a;
+  --accent3: #6af7c4;
+  --accent4: #f76a8a;
+  --text: #e8e8f0;
+  --text-dim: #8888aa;
+  --text-bright: #ffffff;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --display: 'Plus Jakarta Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img, table, pre { max-width: 100%; }
+
+/* HEADER */
+.hero {
+  background: linear-gradient(135deg, #0a0a0f 0%, #12102a 50%, #0a1020 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  color: var(--text-bright);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.hero-title span { color: var(--accent); }
+.hero-sub {
+  color: var(--text-dim);
+  font-size: 14px;
+  max-width: 600px;
+}
+.exam-badge {
+  display: inline-block;
+  background: rgba(247,196,106,0.15);
+  border: 1px solid rgba(247,196,106,0.4);
+  color: var(--accent2);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  margin-top: 16px;
+}
+
+/* NAV */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* LAYOUT */
+.container { max-width: 1100px; margin: 0 auto; padding: 40px; }
+
+/* SECTION */
+.section { margin-bottom: 64px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: rgba(124,106,247,0.1);
+  border: 1px solid rgba(124,106,247,0.3);
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+.section-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-bright);
+}
+
+/* CARDS */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent3);
+  border-radius: 8px;
+  padding: 20px 24px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card:hover { border-left-color: var(--accent); background: var(--surface2); }
+.card-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.card p { color: var(--text-dim); font-size: 13.5px; line-height: 1.65; word-wrap: break-word; overflow-wrap: break-word; }
+.card .why {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--accent2);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+/* CODE BLOCK */
+.code {
+  background: #080810;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--accent3);
+  overflow-x: auto;
+  margin: 16px 0;
+  white-space: pre;
+}
+
+/* DIAGRAM */
+.diagram {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+}
+.diagram-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+/* COMPARISON TABLE */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13.5px;
+}
+.compare th {
+  background: var(--surface3);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+.compare td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+.compare tr:hover td { background: var(--surface2); }
+.good { color: var(--accent3); }
+.bad { color: var(--accent4); }
+.neutral { color: var(--accent2); }
+
+/* QUIZ SECTION */
+.quiz-wrap { margin-top: 20px; }
+.quiz-q {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent4);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.quiz-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent4);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.quiz-text {
+  font-size: 15px;
+  color: var(--text-bright);
+  font-weight: 500;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.quiz-options { list-style: none; }
+.quiz-options li {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+  transition: all 0.15s;
+}
+.quiz-options li:hover { border-color: var(--accent); color: var(--text-bright); background: rgba(124,106,247,0.05); }
+.quiz-options li.correct { background: rgba(106,247,196,0.1); border-color: var(--accent3); color: var(--accent3); }
+.quiz-options li.wrong { background: rgba(247,106,138,0.1); border-color: var(--accent4); color: var(--accent4); }
+.quiz-options li.reveal { background: rgba(106,247,196,0.08); border-color: var(--accent3); color: var(--accent3); }
+.quiz-explain {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-left: 2px solid var(--accent3);
+}
+.quiz-explain.show { display: block; }
+.quiz-short {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent2);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.quiz-short textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 10px 14px;
+  resize: vertical;
+  margin-top: 10px;
+  min-height: 80px;
+}
+.quiz-short .show-ans {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.quiz-short .answer {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: rgba(106,247,196,0.08);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--accent3);
+  border-left: 2px solid var(--accent3);
+}
+.quiz-short .answer.show { display: block; }
+
+/* HIGHLIGHT BOX */
+.highlight {
+  background: rgba(124,106,247,0.08);
+  border: 1px solid rgba(124,106,247,0.25);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.highlight.warn {
+  background: rgba(247,196,106,0.08);
+  border-color: rgba(247,196,106,0.25);
+}
+.highlight.danger {
+  background: rgba(247,106,138,0.08);
+  border-color: rgba(247,106,138,0.25);
+}
+.highlight strong { color: var(--text-bright); }
+
+/* STATE DIAGRAM */
+.state-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px;
+  background: var(--surface2);
+  border-radius: 8px;
+  margin: 16px 0;
+}
+.state-box {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-bright);
+}
+.state-box.active { border-color: var(--accent); color: var(--accent); }
+.state-box.ready { border-color: var(--accent3); color: var(--accent3); }
+.state-box.waiting { border-color: var(--accent2); color: var(--accent2); }
+.state-box.terminated { border-color: var(--accent4); color: var(--accent4); }
+.arrow {
+  color: var(--text-dim);
+  font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.arrow span {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+/* PILL */
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.pill.blue { background: rgba(124,106,247,0.15); color: var(--accent); border: 1px solid rgba(124,106,247,0.3); }
+.pill.green { background: rgba(106,247,196,0.15); color: var(--accent3); border: 1px solid rgba(106,247,196,0.3); }
+.pill.yellow { background: rgba(247,196,106,0.15); color: var(--accent2); border: 1px solid rgba(247,196,106,0.3); }
+.pill.red { background: rgba(247,106,138,0.15); color: var(--accent4); border: 1px solid rgba(247,106,138,0.3); }
+
+/* INTERRUPT TABLE */
+.int-grid { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+.int-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 20px 20px 64px;
+  position: relative;
+}
+.int-card h4 {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+}
+.int-card .num {
+  font-family: var(--mono);
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 700;
+  position: absolute;
+  top: 18px;
+  left: 20px;
+}
+.int-card p { font-size: 13px; color: var(--text-dim); }
+
+/* TWO-COLUMN GRID */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .hero { padding: 32px 20px 28px; }
+  .nav { padding: 0 12px; }
+  .nav a { padding: 12px 10px; }
+  .container { padding: 24px 16px; }
+  .section { margin-bottom: 48px; }
+  .section-header { flex-wrap: wrap; gap: 10px; }
+  .section-title { font-size: 19px; }
+  .two-col { grid-template-columns: 1fr; }
+  .card, .quiz-q, .quiz-short, .highlight, .diagram { padding-left: 16px; padding-right: 16px; }
+  .int-card { padding: 18px 16px 18px 56px; }
+  .compare th, .compare td { padding: 10px 10px; }
+  .code { padding: 14px; font-size: 11.5px; }
+}
+
+/* BOTTOM */
+footer {
+  text-align: center;
+  padding: 40px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">CSC 139 · Summer 2026 · Prof. Shobaki</div>
+  <div class="hero-title">Operating Systems <span>Principles</span></div>
+  <div class="hero-title" style="font-size: clamp(18px,2.5vw,28px); color: var(--text-dim); margin-top:4px;">Complete Study Guide — Lectures 1–22</div>
+  <div class="hero-sub">Everything covered in lectures 1–22. Quiz format modeled after the Spring 2018 exam. Short exam is June 10th — two days from now. Let's get you from zero to ready.</div>
+  <div class="exam-badge">⚡ SHORT EXAM: WED JUNE 10 · LECTURES 1–18 · WORKSHEETS 1.x, 2.x, 3.x</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#big-picture">Big Picture</a>
+  <a href="#interrupts">Interrupts</a>
+  <a href="#os-structures">OS Structures</a>
+  <a href="#processes">Processes</a>
+  <a href="#threads">Threads</a>
+  <a href="#ipc">IPC</a>
+  <a href="#quiz">Practice Quiz</a>
+</nav>
+
+<div class="container">
+
+<!-- ======== 0: BIG PICTURE ======== -->
+<div class="section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">00</span>
+    <h2 class="section-title">The Big Picture — What IS an OS?</h2>
+  </div>
+
+  <div class="highlight">
+    <strong>One sentence:</strong> An OS is a <em>resource manager</em> that sits between your hardware and your programs, deciding who gets the CPU, memory, and I/O — and for how long.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Definition 1</div>
+      <div class="card-title">Intermediary</div>
+      <p>Sits between hardware and application programs. Executes programs and makes the hardware convenient to use via system calls / APIs.</p>
+      <div class="why">→ Abstracts messy hardware details away from programmers</div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Definition 2</div>
+      <div class="card-title">Resource Manager</div>
+      <p>Manages CPU, memory, I/O devices, storage. When multiple processes compete for the same resource, the OS resolves conflicts.</p>
+      <div class="why">→ Prevents chaos when multiple programs run at once</div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Definition 3</div>
+      <div class="card-title">Control Program</div>
+      <p>Controls execution of programs to prevent errors and misuse. Provides protection — if a process tries to write to another's memory, the OS terminates it.</p>
+      <div class="why">→ Keeps one bad app from crashing the whole system</div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Key Resources</div>
+      <div class="card-title">What Does It Manage?</div>
+      <p><strong>CPU</strong> — decides which process runs next<br>
+      <strong>Memory</strong> — allocates RAM to each process<br>
+      <strong>I/O Devices</strong> — keyboard, disk, screen, GPU<br>
+      <strong>Storage</strong> — file systems on disk</p>
+      <div class="why">→ Cache = hardware. Registers = compiler. Main mem + disk = OS.</div>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-title">System Layer Stack</div>
+    <div style="display:flex; flex-direction:column; gap:8px; max-width:400px;">
+      <div style="background:#2a2a45; padding:12px 20px; border-radius:6px; text-align:center; color:var(--text-bright); font-family:var(--mono); font-size:13px; border:1px solid var(--accent);">User Applications (Word, Chrome, your code)</div>
+      <div style="background:#1e1e35; padding:12px 20px; border-radius:6px; text-align:center; font-family:var(--mono); font-size:13px; color:var(--accent);">↕ System Calls / APIs ↕</div>
+      <div style="background:#2a2a45; padding:12px 20px; border-radius:6px; text-align:center; color:var(--accent3); font-family:var(--mono); font-size:13px; border:1px solid var(--accent3);">Operating System Kernel (always in memory)</div>
+      <div style="background:#1e1e35; padding:12px 20px; border-radius:6px; text-align:center; font-family:var(--mono); font-size:13px; color:var(--accent2);">Hardware (CPU, RAM, Disk, I/O)</div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Process vs Program</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Passive</div>
+      <div class="card-title">Program</div>
+      <p>A file sitting on disk. Code, but not executing. Microsoft Word .exe is a program.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Active</div>
+      <div class="card-title">Process</div>
+      <p>A program <em>in execution</em>. When you open Word twice, that's <em>two separate processes</em> — even though they're the same program. The OS treats them as completely different.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Kernel — The One Program Always Loaded</h3>
+  <div class="highlight warn">
+    <strong>Important distinction:</strong> "Running" = has the CPU. When a user process is running, the kernel is NOT running — it's waiting in memory. The kernel only runs when an interrupt fires. The goal: kernel should use &lt;0.1% of CPU time.
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Bootstrap Program</h3>
+  <p style="color:var(--text-dim); margin-bottom:12px;">Stored in ROM/firmware. First thing that runs when you power on. It initializes the system and loads the kernel into RAM. After that, the kernel takes over.</p>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Multiprogramming vs Time Sharing</h3>
+  <table class="compare">
+    <tr><th>Concept</th><th>Multiprogramming</th><th>Time Sharing</th></tr>
+    <tr><td>When does CPU switch?</td><td>Only when process requests I/O or blocks</td><td>After every time quantum (~10–100ms), regardless</td></tr>
+    <tr><td>Better for</td><td class="good">Throughput (more processes finish per minute)</td><td class="good">Responsiveness / user experience</td></tr>
+    <tr><td>Mechanism</td><td>I/O completion interrupt</td><td>Timer interrupt (timed interrupt)</td></tr>
+    <tr><td>Used today?</td><td>Modern OSes do both combined</td><td>Yes — this is how your computer feels "instant"</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Exam tip:</strong> "Faster" is ambiguous. Multiprogramming has better <em>throughput</em>. Time sharing has better <em>user responsiveness</em>. Always specify which.
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Dual Mode Operation — Kernel Mode vs User Mode</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Mode bit = 0</div>
+      <div class="card-title">Kernel Mode</div>
+      <p>Can execute privileged instructions: set the timer interrupt counter, access I/O devices, modify memory protection registers. <strong>Only kernel code runs here.</strong></p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Mode bit = 1</div>
+      <div class="card-title">User Mode</div>
+      <p>Cannot execute privileged instructions. All user programs run here. If a user program tries to do something privileged → exception → kernel terminates it.</p>
+    </div>
+  </div>
+  <p style="color:var(--text-dim); margin-top:12px;">Mode switches: User makes system call → mode bit flips to 0 (kernel). Kernel gives CPU back → mode bit flips to 1 (user). This is hardware-enforced.</p>
+</div>
+
+<!-- ======== 1: INTERRUPTS ======== -->
+<div class="section" id="interrupts">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Interrupts — How the OS Stays in Control</h2>
+  </div>
+
+  <div class="highlight warn">
+    <strong>Core idea:</strong> The OS is interrupt-driven. The only way the kernel ever gets the CPU is when an interrupt fires. Without interrupts, a user process could hog the CPU forever.
+  </div>
+
+  <p style="color:var(--text-dim); margin-bottom:16px;">Each interrupt has a number. An <strong>Interrupt Vector</strong> is a table indexed by interrupt number — each entry holds the address of the corresponding <strong>Interrupt Service Routine (ISR)</strong>, which belongs to the kernel.</p>
+
+  <div class="int-grid">
+    <div class="int-card">
+      <div class="num">①</div>
+      <h4>Exception</h4>
+      <p>Generated when a process does something wrong: divide by zero, stack overflow, out-of-bounds memory access, invalid instruction, attempting privileged operation.<br><br>
+      <strong>Result:</strong> Kernel terminates the offending process. This protects the rest of the system.</p>
+    </div>
+    <div class="int-card">
+      <div class="num">②</div>
+      <h4>I/O Completion Interrupt</h4>
+      <p>When an I/O device finishes servicing a request, it generates this interrupt to notify the kernel.<br><br>
+      <strong>Result:</strong> Kernel ISR runs: copies data from device's local buffer to process's memory, then marks the waiting process as <strong>Ready</strong>.</p>
+    </div>
+    <div class="int-card">
+      <div class="num">③</div>
+      <h4>Timer (Timed) Interrupt</h4>
+      <p>Kernel sets a hardware counter before giving CPU to a process. Counter decrements each clock tick. When it hits zero → interrupt fires.<br><br>
+      <strong>Result:</strong> Kernel gets CPU back, does context switching to next process. Enables time sharing. Does NOT kill the process.</p>
+    </div>
+    <div class="int-card">
+      <div class="num">④</div>
+      <h4>System Call (Trap)</h4>
+      <p>A process makes a function call that requires OS services (I/O, create process, exit, etc.). Implemented as a software interrupt (trap).<br><br>
+      <strong>Result:</strong> Control transfers to kernel, which performs the service, then returns result to process.</p>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-title">CPU Timeline: How Interrupts Drive the OS</div>
+    <div style="font-family: var(--mono); font-size: 12px; color: var(--text-dim); overflow-x:auto;">
+      <div style="display:flex; gap:0; align-items:stretch; min-width:600px;">
+        <div style="background:#2a2a45; padding:8px 12px; color:var(--accent); border:1px solid var(--accent); border-radius:4px 0 0 4px; font-size:11px;">KERNEL<br>(boots)</div>
+        <div style="background:#1e1e35; padding:8px 12px; color:var(--accent3); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">P1 running</div>
+        <div style="background:#2a2a45; padding:8px 12px; color:var(--accent); border:1px solid var(--accent); font-size:10px;">I/O req<br>syscall</div>
+        <div style="background:#1e1e35; padding:8px 12px; color:var(--accent3); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">P2 running</div>
+        <div style="background:#2a2a45; padding:8px 12px; color:var(--accent); border:1px solid var(--accent); font-size:10px;">I/O done<br>interrupt</div>
+        <div style="background:#1e1e35; padding:8px 12px; color:var(--accent2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">P2 or P1</div>
+        <div style="background:#2a2a45; padding:8px 12px; color:var(--accent); border:1px solid var(--accent); border-radius:0 4px 4px 0; font-size:10px;">timer<br>interrupt</div>
+      </div>
+      <div style="margin-top:8px; color:var(--text-dim);">
+        I/O device timeline: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[──── servicing P1's I/O request ────→ done! fires interrupt]
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Device Controller vs Device Driver</h3>
+  <table class="compare">
+    <tr><th></th><th>Device Controller</th><th>Device Driver</th></tr>
+    <tr><td>What</td><td>Hardware — electronic circuit that controls the device</td><td>Software — part of the OS that talks to the controller</td></tr>
+    <tr><td>Location</td><td>On the device / expansion card</td><td>In the kernel</td></tr>
+    <tr><td>Has a local buffer?</td><td class="good">Yes — stores data being transferred</td><td>No</td></tr>
+  </table>
+  <p style="color:var(--text-dim);">Data flow: Device writes to local buffer → CPU (OS ISR) copies from local buffer to process's memory in RAM.</p>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Infinite Loops — What Does the OS Do?</h3>
+  <div class="highlight danger">
+    <strong>Key point:</strong> The OS does NOT detect or terminate infinite loops. As long as a process behaves well (doesn't do invalid operations), the OS keeps giving it time quanta forever. The timer interrupt just takes the CPU away temporarily — then gives it back. Other processes still make progress. This is the point of time sharing.
+  </div>
+</div>
+
+<!-- ======== 2: OS STRUCTURES ======== -->
+<div class="section" id="os-structures">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">OS Structures — How Is the OS Organized?</h2>
+  </div>
+
+  <div class="highlight warn">
+    ⚡ This was Q1 on the Spring 2018 first quiz. You WILL be asked to compare these structures from specific points of view (performance, memory efficiency, security, etc.)
+  </div>
+
+  <table class="compare">
+    <tr>
+      <th>Structure</th>
+      <th>Description</th>
+      <th>Performance</th>
+      <th>SW Engineering</th>
+      <th>Memory</th>
+      <th>Security</th>
+      <th>Real Example</th>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--text-bright)">Monolithic</strong></td>
+      <td>Everything in one big kernel. No internal structure.</td>
+      <td class="good">Best — no overhead between layers</td>
+      <td class="bad">Worst — hard to debug, not modular</td>
+      <td class="bad">Worst — one giant image</td>
+      <td class="bad">Worst — huge attack surface</td>
+      <td>Early UNIX, DOS</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--text-bright)">Layered</strong></td>
+      <td>Kernel divided into layers. Each layer only calls the layer below it.</td>
+      <td class="bad">Worst — must traverse layers for every call</td>
+      <td class="good">Good — modular, debuggable per layer</td>
+      <td class="neutral">Same as monolithic in memory (just source-level difference)</td>
+      <td class="neutral">OK</td>
+      <td>Theoretical (mostly)</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--text-bright)">Microkernel</strong></td>
+      <td>Tiny kernel with only essentials. All other services run as user-mode processes, communicate via message passing.</td>
+      <td class="bad">Bad — message passing overhead</td>
+      <td class="good">Great — modular, easy to modify services</td>
+      <td class="neutral">Multiple address spaces</td>
+      <td class="good">Best — minimal privileged code</td>
+      <td>Windows NT (early), Mach</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--text-bright)">Loadable Modules</strong></td>
+      <td>Small core kernel. Services loaded dynamically as modules into kernel address space (like DLLs).</td>
+      <td class="good">Good — no message passing overhead</td>
+      <td class="good">Good — recompile only changed module</td>
+      <td class="good">Best — load what you need</td>
+      <td class="neutral">OK</td>
+      <td>Linux, macOS, modern Windows</td>
+    </tr>
+  </table>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Memory Layout Comparison</h3>
+  <div class="two-col">
+    <div class="diagram">
+      <div class="diagram-title">Microkernel (separate address spaces)</div>
+      <div style="font-family:var(--mono); font-size:12px; color:var(--text-dim);">
+        <div style="background:#2a2a45; padding:8px; border-radius:4px; color:var(--accent); margin-bottom:6px; border:1px solid var(--accent);">[ Tiny Kernel — kernel space ]</div>
+        <div style="background:#1e1e35; padding:8px; border-radius:4px; margin-bottom:4px; border:1px solid var(--border);">Service 1 — user space</div>
+        <div style="background:#1e1e35; padding:8px; border-radius:4px; margin-bottom:4px; border:1px solid var(--border);">Service 2 — user space</div>
+        <div style="background:#1e1e35; padding:8px; border-radius:4px; border:1px solid var(--border);">Service 3 — user space</div>
+        <div style="margin-top:8px; color:var(--accent4);">↕ communicate via message passing</div>
+      </div>
+    </div>
+    <div class="diagram">
+      <div class="diagram-title">Loadable Modules (one kernel address space)</div>
+      <div style="font-family:var(--mono); font-size:12px; color:var(--text-dim);">
+        <div style="background:#2a2a45; padding:8px; border-radius:4px; color:var(--accent); border:1px solid var(--accent);">
+          [ Core Kernel ]<br>
+          + [Module 1]<br>
+          + [Module 2]<br>
+          + [Module 3]<br>
+          ← all ONE address space
+        </div>
+        <div style="margin-top:8px; color:var(--accent3);">↕ direct function calls — no overhead</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Layered vs Loadable Modules — key challenge:</strong> In layered design, if service A calls B <em>and</em> B calls A (circular dependency), you can't decide which goes on top. Loadable modules avoid this — any module can call any other module directly.
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Policy vs Mechanism</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Mechanism</div>
+      <div class="card-title">The HOW — Timer Interrupt</div>
+      <p>The hardware timer that fires when the counter hits zero. This is the mechanism that allows the kernel to take the CPU back from a process.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Policy</div>
+      <div class="card-title">The WHAT — Time Quantum Length</div>
+      <p>How long (10ms? 100ms?) to give each process. This is the policy — it can change. The mechanism (timer) doesn't care what the policy is.</p>
+      <div class="why">→ Good design: mechanism should be flexible enough to support many policies</div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Why Write OS in C? (3 Advantages)</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Advantage 1</div>
+      <div class="card-title">Software Engineering</div>
+      <p>Readability, debuggability, programmer productivity, abstraction. You can't do proper software engineering in assembly.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Advantage 2</div>
+      <div class="card-title">Portability</div>
+      <p>Linux runs on x86, SPARC, PowerPC — same source code, different compilers. DOS was written in x86 assembly → only ran on Intel.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Advantage 3</div>
+      <div class="card-title">Compiler Optimizations</div>
+      <p>Compilers can optimize large code better than human assembly programmers. Humans only beat compilers on small, specific critical sections.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">System Calls & APIs</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">What it is</div>
+      <div class="card-title">System Call</div>
+      <p>A special function call that transfers control to the kernel. Implemented as a software interrupt (trap). Changes mode bit from user (1) to kernel (0).</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Why we use instead</div>
+      <div class="card-title">API (e.g. POSIX)</div>
+      <p>Wraps system calls for convenience (fewer parameters, defaults filled in) and portability (POSIX works on any Unix/Linux/Mac system).</p>
+    </div>
+  </div>
+  <div class="code">POSIX  = Portable Operating System Interface
+  - Our assignments use POSIX APIs
+  - Implemented on Linux, macOS, most Unix systems
+  - Wraps actual system calls like: open(), read(), write(), fork(), wait()
+
+Parameter passing to system calls:
+  1. In registers (limited — few registers available)
+  2. In a memory block — pass pointer to block in one register
+  3. On the stack — caller pushes, OS pops</div>
+</div>
+
+<!-- ======== 3: PROCESSES ======== -->
+<div class="section" id="processes">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Processes — Everything About Them</h2>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:0 0 16px;">Memory Layout of a Process</h3>
+  <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+    <div style="flex:1; min-width:200px;">
+      <div class="diagram">
+        <div class="diagram-title">Process Memory Segments</div>
+        <div style="font-family:var(--mono); font-size:12px; display:flex; flex-direction:column; gap:4px;">
+          <div style="background:#1e2a1e; border:1px solid var(--accent3); padding:8px; border-radius:4px; color:var(--accent3);">Stack (grows down)<br><span style="color:var(--text-dim); font-size:10px;">Local vars, function params, return addrs</span></div>
+          <div style="background:#1e1e1e; padding:8px; border-radius:4px; color:var(--text-dim); text-align:center;">↕ gap (grows toward each other)</div>
+          <div style="background:#2a1e1e; border:1px solid var(--accent2); padding:8px; border-radius:4px; color:var(--accent2);">Heap (grows up)<br><span style="color:var(--text-dim); font-size:10px;">Dynamic allocation (malloc/new)</span></div>
+          <div style="background:#1e1e2a; border:1px solid var(--border); padding:8px; border-radius:4px; color:var(--text-dim);">Data<br><span style="font-size:10px;">Global & static variables</span></div>
+          <div style="background:#1e1e2a; border:1px solid var(--accent); padding:8px; border-radius:4px; color:var(--accent);">Text (Code)<br><span style="font-size:10px;">The program's instructions</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:2; min-width:250px;">
+      <h4 style="color:var(--text-bright); margin-bottom:12px; font-family:var(--display);">Quick Reference</h4>
+      <table class="compare">
+        <tr><th>Segment</th><th>Contains</th></tr>
+        <tr><td>Text</td><td>The compiled code (program instructions)</td></tr>
+        <tr><td>Data</td><td>Global variables, static variables</td></tr>
+        <tr><td>Heap</td><td>Dynamically allocated memory (malloc in C, new in C++/Java)</td></tr>
+        <tr><td>Stack</td><td>Local variables, function parameters, return values, return addresses</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Process States & Transitions</h3>
+  <div class="state-flow">
+    <div class="state-box" style="background:#1e1e2a; border:1px dashed var(--border); font-size:10px;">new (created)</div>
+    <div class="arrow">→<span>admitted</span></div>
+    <div class="state-box ready">READY</div>
+    <div class="arrow">→<span>scheduler</span><span>dispatches</span></div>
+    <div class="state-box active">RUNNING</div>
+    <div class="arrow">→<span>normal exit</span><span>or exception</span></div>
+    <div class="state-box terminated">TERMINATED</div>
+  </div>
+  <div class="state-flow" style="margin-top:8px;">
+    <div class="state-box active" style="opacity:0.5">RUNNING</div>
+    <div class="arrow">→<span>I/O request</span><span>(system call)</span></div>
+    <div class="state-box waiting">WAITING</div>
+    <div class="arrow">→<span>I/O complete</span><span>(interrupt)</span></div>
+    <div class="state-box ready">READY</div>
+    <div class="arrow">→<span>timer interrupt</span><span>(direct path)</span></div>
+    <div class="state-box ready" style="opacity:0.6">READY</div>
+  </div>
+
+  <div class="highlight danger">
+    <strong>Critical rule:</strong> A process NEVER goes directly from WAITING → RUNNING. It always goes WAITING → READY → RUNNING. Even if it's the only process in the system, it must go through the ready queue first.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">State</div>
+      <div class="card-title">READY</div>
+      <p>Process is waiting for the CPU. In the ready queue. Could run right now if given the CPU. (Note: in English we say "waiting for CPU" but the OS term is "ready")</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">State</div>
+      <div class="card-title">RUNNING</div>
+      <p>Has the CPU. Executing instructions. Only ONE process per CPU at a time. Scheduler chose this one from the ready queue.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">State</div>
+      <div class="card-title">WAITING</div>
+      <p>Blocked, waiting for something external: I/O device to complete, event, semaphore, message. Still making progress if I/O device is servicing it.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">State</div>
+      <div class="card-title">TERMINATED</div>
+      <p>Done. Either by normal exit(), or killed by OS due to exception (out-of-bounds access, divide by zero, etc.).</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Process Control Block (PCB)</h3>
+  <p style="color:var(--text-dim); margin-bottom:12px;">A kernel data structure that tracks everything about each process. Stored in kernel address space in memory. In Linux it's a C struct called <code style="color:var(--accent3);">task_struct</code>.</p>
+  <div class="code">PCB contains:
+  - Process state (ready, running, waiting, terminated)
+  - Program counter (address of NEXT instruction to execute)
+  - CPU registers (all register values — saved during context switch)
+  - Scheduling info (priority, time quantum remaining)
+  - Memory management info (pointer to page tables, etc.)
+  - Accounting info (how much CPU time used)
+  - I/O status (list of open files, devices being used)</code>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Context Switching</h3>
+  <div class="highlight">
+    <strong>Definition:</strong> The kernel switching the CPU from one process to another. Involves saving the state of the old process and loading the state of the new one.
+  </div>
+  <div class="code">Context Switch Steps:
+  1. Timer interrupt fires (or system call)
+  2. Kernel gets CPU — mode bit → 0 (kernel mode)
+  3. Save state of P_old: register values + PC → P_old's PCB (memory → CPU saves to RAM)
+  4. Invoke scheduler — pick next process P_new
+  5. Load state of P_new: register values + PC ← P_new's PCB (RAM → CPU)
+  6. Mode bit → 1 (user mode)
+  7. P_new runs from exactly where it left off</div>
+  <p style="color:var(--text-dim); margin-top:12px;">Context switch takes a few milliseconds. On a 1GHz machine: 1ms = 1 million clock cycles. This is overhead — "wasted" from the user's perspective. Depends on: OS design (how many data structures to update) + hardware speed (how fast memory transfers are).</p>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">CPU-bound vs I/O-bound Processes</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Type 1</div>
+      <div class="card-title">CPU-bound</div>
+      <p>Spends most time doing computation. Long CPU bursts, rare I/O. Example: scientific simulation, image processing, machine learning.</p>
+      <div class="why">→ Ready queue fills up, I/O device queues empty</div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Type 2</div>
+      <div class="card-title">I/O-bound</div>
+      <p>Spends most time waiting for I/O. Short CPU bursts, frequent I/O. Example: word processor, email client, interactive apps.</p>
+      <div class="why">→ I/O queues fill up, ready queue empty, CPU underutilized</div>
+    </div>
+  </div>
+  <div class="highlight warn">
+    <strong>For best system performance:</strong> You want a MIX of both. That way: CPU is always busy (some I/O-bound process waiting → CPU-bound process runs), I/O devices are always busy (some CPU-bound process running → I/O-bound can use devices).
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Process Creation — fork() and exec()</h3>
+  <div class="code">// Unix style: fork + exec
+pid_t pid = fork();  // creates exact clone of parent
+
+if (pid == 0) {
+    // This is the CHILD — fork() returned 0 to child
+    exec("consumer", args);  // replaces child's address space with new program
+} else {
+    // This is the PARENT — fork() returned child's PID (> 0)
+    // Do producer work...
+    wait(NULL);  // wait for child to finish
+}</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">fork()</div>
+      <div class="card-title">Creates a Clone</div>
+      <p>Creates a new process that is an exact copy of the parent. Returns 0 to child, child's PID to parent. Both run concurrently after fork.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">exec()</div>
+      <div class="card-title">Replaces with New Program</div>
+      <p>Loads a completely different program into the process's address space. Old code is replaced. Usually called in the child right after fork.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">wait()</div>
+      <div class="card-title">Blocks Parent Until Child Done</div>
+      <p>Parent calls wait() → parent goes to WAITING state. When child exits, parent gets the child's exit code and moves back to READY.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Zombie & Orphan</h3>
+  <table class="compare">
+    <tr><th>Term</th><th>Situation</th><th>What Happens</th></tr>
+    <tr><td><span class="pill red">Zombie</span></td><td>Child exits BEFORE parent calls wait()</td><td>Child entry stays in process table (so parent can read exit status) but all resources freed. Exists briefly.</td></tr>
+    <tr><td><span class="pill yellow">Orphan</span></td><td>Parent exits without calling wait()</td><td>Child has no parent. On Unix, init process (PID 1) adopts it and becomes its new parent.</td></tr>
+  </table>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Queues in the System</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Always Present</div>
+      <div class="card-title">Ready Queue</div>
+      <p>All processes in READY state. Kernel data structure in memory. Short-term scheduler (CPU scheduler) looks here to pick next process.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">One Per Device</div>
+      <div class="card-title">I/O Device Queue</div>
+      <p>Each I/O device has its own queue of processes waiting for it. When device finishes one request, it generates interrupt, kernel marks that process READY.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======== 4: THREADS ======== -->
+<div class="section" id="threads">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Threads — Lightweight Processes</h2>
+  </div>
+
+  <div class="highlight">
+    <strong>Thread = a lightweight process (sub-process)</strong>. A process may contain multiple threads. Threads within the same process share code and global data but each has its own stack and registers (and thus program counter).
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Thread vs Process — What's Shared?</h3>
+  <table class="compare">
+    <tr><th>Resource</th><th>Between Processes</th><th>Between Threads (same process)</th></tr>
+    <tr><td>Code (Text)</td><td class="bad">Separate copy</td><td class="good">Shared</td></tr>
+    <tr><td>Global/Static Data</td><td class="bad">Separate</td><td class="good">Shared ← used for fast communication!</td></tr>
+    <tr><td>Stack</td><td class="bad">Separate</td><td class="bad">Each thread has own</td></tr>
+    <tr><td>Registers / PC</td><td class="bad">Separate</td><td class="bad">Each thread has own</td></tr>
+    <tr><td>Heap</td><td class="bad">Separate</td><td class="good">Shared</td></tr>
+    <tr><td>Open files</td><td class="bad">Separate (unless inherited via fork)</td><td class="good">Shared</td></tr>
+  </table>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Why Use Threads? (4 Benefits)</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Benefit 1</div>
+      <div class="card-title">Responsiveness</div>
+      <p>Main thread keeps the UI responsive. Other threads do heavy computation in background. Same benefit with multi-processing too.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Benefit 2</div>
+      <div class="card-title">Scalability</div>
+      <p>Can utilize multiple CPU cores. You MUST divide work into threads/processes to use multiple cores — OS won't do it automatically. Same benefit with multi-processing.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Benefit 3 ← Thread-specific</div>
+      <div class="card-title">Resource Sharing</div>
+      <p>Threads share address space and global variables → easy, fast communication without needing shared memory setup. Process creation requires a whole new address space.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Benefit 4 ← Thread-specific</div>
+      <div class="card-title">Economy / Speed</div>
+      <p>Creating a thread is faster and cheaper than creating a process (less bookkeeping, no new address space). Context switching between threads is also faster.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Parallelism vs Concurrency</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">True Parallelism</div>
+      <div class="card-title">Multi-core: Physically Simultaneous</div>
+      <p>Two threads running on two different CPU cores at the <em>exact same instant</em>. Take a snapshot: both cores busy. Requires multi-core hardware.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Concurrency</div>
+      <div class="card-title">Single Core: Illusion of Simultaneous</div>
+      <p>OS switches between threads so fast the user can't feel it. Take a snapshot: only ONE thread running. But multiple threads are "making progress" over time.</p>
+      <div class="why">→ Can still give real speedup if threads do I/O (CPU + I/O device work in parallel)</div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Amdahl's Law</h3>
+  <div class="diagram">
+    <div class="diagram-title">Speedup Formula</div>
+    <div style="text-align:center; padding:16px; font-family:var(--mono); font-size:18px; color:var(--text-bright);">
+      Speedup ≤ 1 / (S + (1-S)/N)
+    </div>
+    <div style="font-family:var(--mono); font-size:12px; color:var(--text-dim); text-align:center;">
+      S = sequential fraction (cannot be parallelized) &nbsp;|&nbsp; N = number of cores
+    </div>
+  </div>
+  <div class="highlight">
+    <strong>Example from lectures:</strong> If S = 1/4 (25% sequential, 75% parallelizable):<br>
+    With 2 cores: speedup = 1 / (0.25 + 0.75/2) = 1 / 0.625 = <strong>1.6×</strong> (not 2.0)<br>
+    With 4 cores: speedup = 1 / (0.25 + 0.75/4) = 1 / 0.4375 ≈ <strong>2.3×</strong> (not 4.0)<br>
+    With ∞ cores: speedup = 1 / 0.25 = <strong>4.0×</strong> (maximum possible, never 8× or 16×)
+  </div>
+  <div class="highlight warn">
+    <strong>Ideal assumptions Amdahl's law ignores:</strong> system overhead (thread creation, context switching), synchronization overhead, load imbalance between threads. Real speedup is always less than the formula suggests.
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Task Parallelism vs Data Parallelism</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Type 1</div>
+      <div class="card-title">Task Parallelism</div>
+      <p>Each thread does a <em>different task/operation</em>. Example: Thread 1 does A[i] += 5, Thread 2 does B[i] *= 4 (different operations on potentially same data).</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Type 2 (Assignment 2!)</div>
+      <div class="card-title">Data Parallelism</div>
+      <p>All threads do the <em>same operation</em> but on different subsets of data. Example: 4 threads each search 1/4 of an array. This is what Assignment 2 does.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Thread Models (User vs Kernel Threads)</h3>
+  <table class="compare">
+    <tr><th>Model</th><th>Mapping</th><th>Parallelism</th><th>Used by</th></tr>
+    <tr><td>Many-to-One</td><td>All user threads → 1 kernel thread</td><td class="bad">None — one blocks, all block</td><td>Old systems only</td></tr>
+    <tr><td>One-to-One</td><td>Each user thread → own kernel thread</td><td class="good">Maximum</td><td>Linux, Windows, modern Solaris</td></tr>
+    <tr><td>Many-to-Many</td><td>M user threads → N kernel threads (N ≤ M)</td><td class="neutral">Controlled</td><td>Some systems</td></tr>
+  </table>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">POSIX Threads API (pthreads) — Used in Assignment 2</h3>
+  <div class="code">// Create a thread
+pthread_t tid;
+pthread_attr_t attr;
+pthread_attr_init(&attr);  // default attributes
+
+pthread_create(&tid, &attr, runner, param);  // create thread, starts at function "runner"
+
+// Wait for thread to finish
+pthread_join(tid, NULL);  // parent blocks until child thread done
+
+// Cancel a thread (deferred cancellation — preferred)
+pthread_cancel(tid);       // parent sends cancellation request
+pthread_testcancel();      // child checks for request, cleans up, then cancels itself
+
+// Thread function signature
+void *runner(void *param) {
+    // do work — access global variables for communication
+    sum = compute_result();
+    pthread_exit(0);
+}</div>
+
+  <div class="highlight warn">
+    <strong>Why pthread_join matters:</strong> If parent prints result without joining, parent might print BEFORE child finishes computing. The relative execution order of parent and child is <em>unknown</em> — you can NEVER assume which runs faster. join() is the synchronization that guarantees correctness.
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Thread Challenges</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Challenge 1</div>
+      <div class="card-title">Dividing Work</div>
+      <p>You must identify independent tasks or data partitions. OS doesn't do this for you. Dependencies between operations prevent parallelization.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Challenge 2</div>
+      <div class="card-title">Balance</div>
+      <p>If one thread does 90% of work and another 10%, multithreading overhead may make it SLOWER than sequential. Threads should do roughly equal work.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Challenge 3</div>
+      <div class="card-title">Testing/Debugging</div>
+      <p>Race conditions are non-deterministic — they may not reproduce consistently. Bugs depend on thread scheduling which you can't control.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Challenge 4</div>
+      <div class="card-title">Thread Cancellation</div>
+      <p>Asynchronous cancel: immediate (risky — may leave resources unfreed). Deferred cancel: child periodically checks for cancellation request, cleans up first.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======== 5: IPC ======== -->
+<div class="section" id="ipc">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Inter-Process Communication (IPC)</h2>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:0 0 16px;">Shared Memory vs Message Passing</h3>
+  <table class="compare">
+    <tr><th>Aspect</th><th>Shared Memory</th><th>Message Passing</th></tr>
+    <tr><td>Speed</td><td class="good">Faster (usually) — no kernel in the middle for each message</td><td class="bad">Slower — every message goes through kernel</td></tr>
+    <tr><td>Kernel involvement</td><td>Only at setup (mmap/shmem_open). After that, direct access.</td><td>Every send and receive is a system call</td></tr>
+    <tr><td>Complexity</td><td class="bad">More complex — must synchronize access yourself</td><td class="good">Simpler — kernel handles coordination</td></tr>
+    <tr><td>Multiprocessor caveat</td><td class="bad">Cache coherency overhead can make it slow with many CPUs</td><td>Consistent performance</td></tr>
+    <tr><td>Assignment 1</td><td class="good">← This is what we use in Assignment 1</td><td></td></tr>
+    <tr><td>Thread communication</td><td class="good">Threads just use shared global variables — even simpler</td><td></td></tr>
+  </table>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Bounded Buffer Problem (Assignment 1)</h3>
+  <div class="highlight">
+    Producer writes items into a shared circular buffer. Consumer reads from it. Buffer is bounded (size = N). Producer must wait when buffer is full. Consumer must wait when buffer is empty. Only N-1 items ever in the buffer at once (in the simple solution).
+  </div>
+  <div class="code">// Circular buffer state:
+int in = 0;   // index where producer writes NEXT item
+int out = 0;  // index where consumer reads NEXT item
+
+// Empty condition:  in == out
+// Full condition:   (in + 1) % BUFFER_SIZE == out
+
+// Producer loop:
+while ((in + 1) % BUFFER_SIZE == out) { /* busy wait */ }
+buffer[in] = item;
+in = (in + 1) % BUFFER_SIZE;
+
+// Consumer loop:
+while (in == out) { /* busy wait — empty */ }
+item = buffer[out];
+out = (out + 1) % BUFFER_SIZE;</div>
+
+  <div class="highlight warn">
+    <strong>Why N-1 and not N items?</strong> If we allowed N items, we couldn't distinguish empty (in == out) from full. We'd need a separate count variable. Chapter 5 will show us how to fix this properly with semaphores.
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">POSIX Shared Memory APIs</h3>
+  <div class="code">// PRODUCER (creates shared memory)
+int fd = shm_open("/hw1_name", O_CREAT | O_RDWR, 0666);
+ftruncate(fd, sizeof(struct SharedBuffer));  // set size
+void *ptr = mmap(0, sizeof(struct SharedBuffer),
+                 PROT_WRITE, MAP_SHARED, fd, 0);
+// ptr now points to shared memory — use it like a struct
+
+// CONSUMER (opens same shared memory by NAME)
+int fd = shm_open("/hw1_name", O_RDWR, 0666);  // same name!
+void *ptr = mmap(0, sizeof(struct SharedBuffer),
+                 PROT_WRITE, MAP_SHARED, fd, 0);
+// Consumer needs WRITE access too — must update 'out' index</div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Message Passing — Direct vs Indirect</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Direct Communication</div>
+      <div class="card-title">Name the Process</div>
+      <p>send(P, message) — send directly to process P.<br>recv(Q, message) — receive from process Q.<br>Link established automatically for a specific pair.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Indirect Communication</div>
+      <div class="card-title">Use a Mailbox</div>
+      <p>send(mailbox_id, message) — any process can send.<br>recv(mailbox_id, message) — any process can receive.<br>Multiple processes can share one mailbox.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Blocking vs Non-blocking</h3>
+  <table class="compare">
+    <tr><th></th><th>Blocking (Synchronous)</th><th>Non-blocking (Asynchronous)</th></tr>
+    <tr><td>Send behavior</td><td>Sender waits until receiver gets the message</td><td>Sender sends and continues immediately</td></tr>
+    <tr><td>Receive behavior</td><td>Receiver waits until message arrives</td><td>Receiver gets null immediately if no message</td></tr>
+    <tr><td>Both blocking</td><td colspan="2">= Rendezvous. Sender and receiver meet at same instant. Simple but inefficient.</td></tr>
+  </table>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Other IPC Methods (Know These Exist)</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Pipes</div>
+      <div class="card-title">Ordinary Pipes</div>
+      <p>One write end, one read end. Works like a file. Ordinary pipes: parent-child only. Named pipes: any two processes (no parent-child requirement).</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Sockets</div>
+      <div class="card-title">Network Communication</div>
+      <p>IP address + port number = socket. Covered in networks class (CSC 138). Just know they're an IPC method for communication over networks.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">RPC</div>
+      <div class="card-title">Remote Procedure Call</div>
+      <p>Call a function that actually executes on a remote server. Client marshals (packages) parameters into a network message. Server unmarshals and executes, returns result.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright); font-family:var(--display); margin:24px 0 12px;">Cache Coherency (Why Shared Memory Can Be Slow)</h3>
+  <div class="highlight warn">
+    On a multiprocessor system, each CPU has its own cache. If CPU1 modifies a shared memory location, CPU2's cache is now stale. Hardware cache coherency protocols must detect this and update CPU2 — this takes time. With many CPUs, this overhead can make message passing faster than shared memory.
+  </div>
+</div>
+
+<!-- ======== 6: PRACTICE QUIZ ======== -->
+<div class="section" id="quiz">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Practice Quiz — Exam Style (Spring 2018 Format)</h2>
+  </div>
+
+  <div class="highlight danger">
+    The Spring 2018 quiz had: compare OS structures from specific viewpoints (Q1), short answer analytical questions (Q2), timing diagrams (Q3). This quiz mirrors that format. No peeking — try to answer first!
+  </div>
+
+  <div class="quiz-wrap">
+
+    <!-- Q1 -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q1 — Compare (20 pts style)</div>
+      <div class="quiz-text">For each pair, state which OS structure is <strong>better</strong> from the given point of view, and briefly justify your answer.<br><br>
+      <strong>(a)</strong> Monolithic vs. Microkernel from a <em>performance (speed)</em> point of view.</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        <strong>Monolithic is better for performance.</strong><br>
+        In a monolithic kernel, all services run in the same kernel address space and communicate via direct function calls — no overhead. In a microkernel, services outside the kernel communicate via message passing, which requires system calls for every message. This message-passing overhead significantly degrades performance compared to monolithic direct calls.
+      </div>
+    </div>
+
+    <!-- Q1b -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q1 — Compare (continued)</div>
+      <div class="quiz-text"><strong>(b)</strong> Layered vs. Loadable Modules from a <em>memory efficiency</em> point of view.</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        <strong>Loadable Modules are better for memory efficiency.</strong><br>
+        In a layered system, the entire kernel (all layers) must always be in memory. With loadable modules, only the core kernel must always be loaded; other services (modules) are loaded into memory on demand and can be unloaded when not needed. This means the system uses less memory because unused modules are not loaded.
+      </div>
+    </div>
+
+    <!-- Q1c -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q1 — Compare</div>
+      <div class="quiz-text"><strong>(c)</strong> Microkernel vs. Loadable Modules from a <em>performance</em> point of view.</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        <strong>Loadable Modules are better for performance.</strong><br>
+        In a microkernel, services run in user space and communicate with each other via message passing through the kernel — this involves system call overhead for every inter-service communication. In a loadable module system, all modules are loaded into the kernel address space and communicate via direct function calls with no message-passing overhead. Therefore, loadable modules have significantly less communication overhead than microkernels.
+      </div>
+    </div>
+
+    <!-- Q2 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q2 — Multiple Choice</div>
+      <div class="quiz-text">When a process requests I/O (makes an I/O system call), what state does the process transition to immediately?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 2)">
+        <li data-idx="0">Ready</li>
+        <li data-idx="1">Running</li>
+        <li data-idx="2">Waiting</li>
+        <li data-idx="3">Terminated</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>Waiting.</strong> When a process makes an I/O system call, the kernel sends the request to the I/O device and changes the process's state to Waiting. The process stays Waiting until the I/O device generates a completion interrupt. Only then does the kernel move the process back to Ready — never directly to Running.
+      </div>
+    </div>
+
+    <!-- Q3 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q3 — Multiple Choice</div>
+      <div class="quiz-text">A process is stuck in an infinite loop. What does the timer interrupt do to this process?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 0)">
+        <li data-idx="0">Takes the CPU away temporarily; the process gets it back later and continues the loop</li>
+        <li data-idx="1">Terminates the process</li>
+        <li data-idx="2">Detects the infinite loop and sends the process to waiting state</li>
+        <li data-idx="3">Suspends the process until the user kills it</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>Takes CPU away temporarily.</strong> The OS does NOT detect or terminate infinite loops. As long as the process is well-behaved (not doing illegal operations), it keeps getting time quanta. The timer interrupt just preempts it so other processes can run too. The infinite loop process gets another time quantum later and continues the loop.
+      </div>
+    </div>
+
+    <!-- Q4 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q4 — Multiple Choice</div>
+      <div class="quiz-text">Which of the following is stored in the Process Control Block (PCB)?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 3)">
+        <li data-idx="0">The program's source code</li>
+        <li data-idx="1">The contents of all heap variables</li>
+        <li data-idx="2">The device driver for the process's I/O</li>
+        <li data-idx="3">The program counter and CPU register values</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>Program counter and CPU register values.</strong> The PCB is a kernel data structure that tracks process state, program counter (next instruction address), all CPU register values (saved during context switches), scheduling info, memory info, accounting info, and I/O status. It does NOT store the process's actual data or code.
+      </div>
+    </div>
+
+    <!-- Q5 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q5 — Multiple Choice</div>
+      <div class="quiz-text">When the I/O device completes processing a request and sends a completion interrupt, the OS immediately places the waiting process in which state?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 1)">
+        <li data-idx="0">Running</li>
+        <li data-idx="1">Ready</li>
+        <li data-idx="2">Terminated</li>
+        <li data-idx="3">Waiting (for CPU)</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>Ready.</strong> After I/O completes, the ISR copies data from device's local buffer to the process's memory, then marks the process as Ready. It goes to the ready queue and waits for the scheduler to give it the CPU. A process NEVER goes directly from Waiting → Running.
+      </div>
+    </div>
+
+    <!-- Q6 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q6 — Multiple Choice</div>
+      <div class="quiz-text">What is the main advantage of time sharing over pure multiprogramming?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 2)">
+        <li data-idx="0">Higher throughput — more processes complete per minute</li>
+        <li data-idx="1">Less kernel overhead</li>
+        <li data-idx="2">Better user responsiveness — the system feels faster and interactive</li>
+        <li data-idx="3">Simpler implementation</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>Better user responsiveness.</strong> Time sharing keeps switching between processes even when they don't need I/O, giving users the illusion that all processes run simultaneously. This makes interactive use pleasant. Multiprogramming actually has better throughput (less kernel overhead) but poor responsiveness — if one process runs for a long time without I/O, other users/processes feel the system is frozen.
+      </div>
+    </div>
+
+    <!-- Q7 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q7 — Multiple Choice</div>
+      <div class="quiz-text">In Unix, when fork() returns in the child process, the return value is:</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 1)">
+        <li data-idx="0">The child's own PID</li>
+        <li data-idx="1">0</li>
+        <li data-idx="2">-1 (indicating child)</li>
+        <li data-idx="3">The parent's PID</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>0.</strong> fork() returns 0 to the child and the child's PID (a positive integer) to the parent. This allows both parent and child to run the same code after fork() but take different branches using if (pid == 0) { /* child */ } else { /* parent */ }.
+      </div>
+    </div>
+
+    <!-- Q8 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q8 — Multiple Choice</div>
+      <div class="quiz-text">Threads within the same process share which of the following?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 0)">
+        <li data-idx="0">Code and global variables</li>
+        <li data-idx="1">Stack and registers</li>
+        <li data-idx="2">Program counter</li>
+        <li data-idx="3">Stack and code</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>Code and global variables.</strong> Threads share the code (text segment), global/static data, and heap. Each thread has its OWN stack (for local variables and function calls) and its OWN registers and program counter (each thread is its own execution flow).
+      </div>
+    </div>
+
+    <!-- Q9 MCQ -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q9 — Multiple Choice</div>
+      <div class="quiz-text">Given S = 0.25 (25% sequential), what is the MAXIMUM possible speedup with infinite cores (Amdahl's Law)?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 2)">
+        <li data-idx="0">Infinite</li>
+        <li data-idx="1">2×</li>
+        <li data-idx="2">4×</li>
+        <li data-idx="3">8×</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>4×.</strong> With infinite cores, (1-S)/N → 0, so Speedup = 1/S = 1/0.25 = 4. The sequential portion S is the bottleneck. No matter how many cores you add, you can never do better than 1/S speedup. This is why reducing the sequential fraction is critical for parallel programs.
+      </div>
+    </div>
+
+    <!-- Q10 Short Answer -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q10 — Short Answer</div>
+      <div class="quiz-text">A student says: "If I write a program with an infinite loop on a time-sharing system, no other programs will be able to run." Is this correct? Explain using what you know about how the OS works.</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        <strong>This is INCORRECT.</strong><br>
+        On a time-sharing OS, the timer interrupt prevents any single process from monopolizing the CPU. The OS sets a hardware timer counter before giving the CPU to any process. After the time quantum (typically 10–100ms) expires, the counter reaches zero, a timer interrupt fires, and the kernel takes possession of the CPU. The infinite-loop process goes back to the Ready queue and other processes get to run. The infinite-loop process is not killed (it's not doing anything illegal), but it cannot prevent other processes from making progress. The timer interrupt specifically exists to implement time sharing and ensure fairness.
+      </div>
+    </div>
+
+    <!-- Q11 Short Answer -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q11 — Short Answer (Diagram)</div>
+      <div class="quiz-text">Explain what happens, step by step, when a process P1 makes an I/O request. Include: what state P1 transitions to, what the kernel does, what happens while I/O is in progress, and how P1 eventually gets the CPU back.</div>
+      <textarea placeholder="Write your answer here..." style="min-height:120px;"></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        1. P1 (running on CPU) makes an I/O system call (via software interrupt/trap)<br>
+        2. Mode bit switches to kernel mode; kernel takes control<br>
+        3. Kernel sends the I/O request to the appropriate device<br>
+        4. Kernel marks P1's state as <strong>Waiting</strong><br>
+        5. Kernel invokes the CPU scheduler, which selects another process (e.g., P2) from the ready queue and gives it the CPU<br>
+        6. P2 runs. Meanwhile, the I/O device processes P1's request.<br>
+        7. When the device finishes, it generates an I/O completion interrupt<br>
+        8. Kernel's ISR runs: copies data from device's local buffer into P1's memory space<br>
+        9. Kernel marks P1's state as <strong>Ready</strong> (NOT running — it goes to the ready queue)<br>
+        10. Scheduler eventually selects P1 from the ready queue (based on scheduling algorithm) and gives it the CPU
+      </div>
+    </div>
+
+    <!-- Q12 Short Answer -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q12 — Short Answer</div>
+      <div class="quiz-text">Why is shared memory generally faster than message passing for inter-process communication? Under what condition can shared memory be SLOWER than message passing?</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        <strong>Why faster:</strong> After the initial setup (shm_open + mmap), shared memory requires no kernel involvement for each communication. Processes read and write directly to the shared memory region. Message passing, in contrast, requires a system call (and thus kernel intervention) for every single send and receive operation.<br><br>
+        <strong>When slower:</strong> On multiprocessor systems with many CPUs, cache coherency issues can make shared memory slower. Each CPU has its own cache. When CPU1 modifies a shared memory location, CPU2's cached copy becomes stale. The hardware cache coherency protocol must detect this and update CPU2 — this takes time. With many CPUs all accessing the same shared memory, the cache coherency overhead can be so significant that message passing becomes faster.
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="quiz-q">
+      <div class="quiz-label">Q13 — Multiple Choice</div>
+      <div class="quiz-text">What is the purpose of the mode bit in the hardware?</div>
+      <ul class="quiz-options" onclick="mcq(event, this, 1)">
+        <li data-idx="0">To indicate whether the CPU is busy or idle</li>
+        <li data-idx="1">To distinguish between kernel mode (privileged) and user mode (restricted), preventing user programs from executing privileged instructions</li>
+        <li data-idx="2">To store the current process's priority</li>
+        <li data-idx="3">To indicate how many processes are in the ready queue</li>
+      </ul>
+      <div class="quiz-explain">
+        <strong>To distinguish kernel mode from user mode.</strong> When mode bit = 0 (kernel mode), privileged instructions can execute (setting timers, accessing I/O, modifying memory protection). When mode bit = 1 (user mode), privileged instructions are blocked by hardware. Without this, any user program could set the timer to never fire, access any device, or modify kernel memory — completely breaking OS control.
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="quiz-short">
+      <div class="quiz-label">Q14 — Compare (exam style)</div>
+      <div class="quiz-text">Compare Monolithic vs. Microkernel from a <em>security</em> point of view. Which is better and why?</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <div class="show-ans" onclick="toggleAns(this)">▶ Show Model Answer</div>
+      <div class="answer">
+        <strong>Microkernel is better for security.</strong><br>
+        Security principle: minimize the amount of code running in privileged (kernel) mode. In a monolithic kernel, all services run in kernel mode — a bug in any service can compromise the entire system. In a microkernel, only the essential core runs in kernel mode; all other services run in user mode as separate processes. If a service has a bug or is compromised, it cannot directly crash or take over the kernel. Also, if one user-mode service fails, the kernel remains intact and the system stays running.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  CSC 139 Operating System Principles · Summer 2026 · Sacramento State<br>
+  Study guide covers Lectures 1–22 · Short Exam June 10 · Good luck Jang
+</footer>
+
+<script>
+function toggleAns(el) {
+  const ans = el.nextElementSibling;
+  ans.classList.toggle('show');
+  el.textContent = ans.classList.contains('show') ? '▼ Hide Answer' : '▶ Show Model Answer';
+}
+
+function mcq(e, ul, correctIdx) {
+  const li = e.target.closest('li');
+  if (!li || ul.querySelector('.correct, .wrong')) return; // already answered
+  const idx = parseInt(li.dataset.idx);
+  const items = ul.querySelectorAll('li');
+  items.forEach(item => {
+    const i = parseInt(item.dataset.idx);
+    if (i === correctIdx) item.classList.add(idx === correctIdx ? 'correct' : 'reveal');
+    else if (i === idx && idx !== correctIdx) item.classList.add('wrong');
+  });
+  const explain = ul.closest('.quiz-q').querySelector('.quiz-explain');
+  if (explain) explain.classList.add('show');
+}
+
+// Smooth scroll for nav
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
